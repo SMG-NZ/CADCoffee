@@ -101,4 +101,3 @@ Work is split into tickets in `docs/tickets/`. Each one has one owner, its own f
 - Never commit passwords, API keys or `.env` files. Keep secrets in `.env` (already in `.gitignore`).
 - No real patient data. Use made-up examples.
 - No Health NZ credentials, internal links, policies or documents.
-- Put "Learning prototype" on screen where users will see it.
