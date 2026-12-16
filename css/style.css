@@ -1,0 +1,38 @@
+/* CADCoffee look: cafe browns (Look A) with a soft rounded font (Look C). Agreed on the board, page 2. */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap');
+:root{
+  --bg:#FAF6F0;        /* background: cream */
+  --text:#2B1D14;      /* text: espresso */
+  --brand:#6B3E26;     /* main button: coffee brown */
+  --low:#8A4B08;       /* warning: running low (amber) */
+  --owe:#9F1F14;       /* arrears and errors (red) */
+  --muted:#6B5B4E; --surface:#FFFFFF; --line:#E7DCCF;
+  --good-bg:#EAF2E6; --good:#2F5D3A; --low-bg:#FDF0DC; --owe-bg:#FBE4E1;
+  --font:"Nunito","Trebuchet MS",Verdana,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:16px 20px;display:flex;flex-direction:column;gap:12px;background:var(--bg);color:var(--text);font:16px/1.45 var(--font)}
+h1{margin:0;font-size:24px;font-weight:800}
+.tag,.small{color:var(--muted);font-size:16px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.big{font-size:88px;font-weight:800;line-height:1}
+body.owe .big{color:var(--owe)}
+.status{display:flex;align-items:center;gap:8px;font-weight:700;padding:10px 12px;border-radius:10px;background:var(--good-bg);color:var(--good)}
+.status.low,body.low .status{background:var(--low-bg);color:var(--low)}
+.status.owe,body.owe .status{background:var(--owe-bg);color:var(--owe)}
+button{font:inherit;font-weight:700;border-radius:12px;cursor:pointer}
+.main{min-height:56px;padding:0 20px;background:var(--brand);color:#fff;border:0;font-size:18px}
+.main:active{background:#4E2C1B}
+.sec{min-height:44px;padding:0 16px;background:transparent;color:var(--brand);border:2px solid var(--brand)}
+.sec:active{background:var(--line)}
+.pay{min-height:48px;padding:0 20px;background:var(--owe);color:#fff;border:0}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--low);outline-offset:2px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field input{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:10px}
+.field input:focus{border-color:var(--brand);outline:none}
+.field.error input{border-color:var(--owe)}
+.error-text{display:flex;align-items:center;gap:6px;color:var(--owe);font-weight:700;margin-top:4px}
+.icon{width:24px;height:24px;flex:none}
