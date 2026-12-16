@@ -1,0 +1,3 @@
+/* Settings screen (T7, T9). */
+.error-text[hidden], #other-wrap[hidden] { display: none; }
+.field select { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; color: var(--text); background: var(--surface); border: 2px solid var(--line); border-radius: 10px; }

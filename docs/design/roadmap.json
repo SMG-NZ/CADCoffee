@@ -1,0 +1,124 @@
+{
+ "goal": [
+  "I always know",
+  "my coffees"
+ ],
+ "rays": [
+  "Sam"
+ ],
+ "each": 1,
+ "cap": [
+  1,
+  2
+ ],
+ "t": [
+  {
+   "id": "T1",
+   "n": "Log a coffee",
+   "ray": 0,
+   "r": 10,
+   "i": 3,
+   "c": 100,
+   "e": 1,
+   "h": null,
+   "ok": 0,
+   "why": "Home shows how many coffees are left, and Had a coffee takes one off."
+  },
+  {
+   "id": "T2",
+   "n": "Status strip and arrears",
+   "ray": 0,
+   "r": 10,
+   "i": 2,
+   "c": 100,
+   "e": 1,
+   "h": null,
+   "ok": 0,
+   "why": "The status card says All good, Running low or what you owe, in words and colour."
+  },
+  {
+   "id": "T3",
+   "n": "Top up",
+   "ray": 0,
+   "r": 10,
+   "i": 3,
+   "c": 80,
+   "e": 1,
+   "h": null,
+   "ok": 0,
+   "why": "Tap Top up, check the number of coffees, and add them."
+  },
+  {
+   "id": "T4",
+   "n": "Top up with a wrong number",
+   "ray": 0,
+   "r": 10,
+   "i": 1,
+   "c": 100,
+   "e": 0.5,
+   "h": null,
+   "ok": 0,
+   "why": "A wrong number is caught before anything is added."
+  },
+  {
+   "id": "T5",
+   "n": "Undo",
+   "ray": 0,
+   "r": 10,
+   "i": 1,
+   "c": 100,
+   "e": 1,
+   "h": null,
+   "ok": 0,
+   "why": "Undo puts back the last coffee or top-up."
+  },
+  {
+   "id": "T6",
+   "n": "History",
+   "ray": 0,
+   "r": 8,
+   "i": 1,
+   "c": 100,
+   "e": 1,
+   "h": null,
+   "ok": 0,
+   "why": "See your last 10 coffees and top-ups."
+  },
+  {
+   "id": "T7",
+   "n": "Price and pack size",
+   "ray": 0,
+   "r": 6,
+   "i": 1,
+   "c": 100,
+   "e": 1,
+   "h": null,
+   "ok": 0,
+   "why": "Change the price of a coffee and your usual pack size."
+  },
+  {
+   "id": "T8",
+   "n": "Top up now opens your bank",
+   "ray": 0,
+   "r": 6,
+   "i": 2,
+   "c": 50,
+   "e": 1,
+   "h": null,
+   "ok": 0,
+   "why": "In arrears, Top up now opens your bank app or website."
+  },
+  {
+   "id": "T9",
+   "n": "Choose your bank in Settings",
+   "ray": 0,
+   "r": 6,
+   "i": 1,
+   "c": 80,
+   "e": 1,
+   "h": null,
+   "ok": 0,
+   "why": "Settings shows the right way to set up Top up now for your phone."
+  }
+ ]
+}
