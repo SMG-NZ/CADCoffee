@@ -1,38 +1,62 @@
-/* CADCoffee look: cafe browns (Look A) with a soft rounded font (Look C). Agreed on the board, page 2. */
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap');
+/* CADCoffee look: cafe brown palette, laid out like CADHub (header wordmark, status card, big tiles, pills, tab bar).
+   Agreed on the board, page 2. */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Lora:wght@700&display=swap");
 :root{
-  --bg:#FAF6F0;        /* background: cream */
-  --text:#2B1D14;      /* text: espresso */
-  --brand:#6B3E26;     /* main button: coffee brown */
-  --low:#8A4B08;       /* warning: running low (amber) */
-  --owe:#9F1F14;       /* arrears and errors (red) */
-  --muted:#6B5B4E; --surface:#FFFFFF; --line:#E7DCCF;
-  --good-bg:#EAF2E6; --good:#2F5D3A; --low-bg:#FDF0DC; --owe-bg:#FBE4E1;
+  --bg:#FAF6F0;       /* background: cream */
+  --text:#2B1D14;     /* text: espresso */
+  --espresso:#3B2416; /* main tile: Had a coffee */
+  --caramel:#8C5A2B;  /* second tile, "Coffee" in the name */
+  --latte:#EFE6DA;    /* light tiles and pills */
+  --good:#2F6B3A; --low:#8A4B08; --owe:#9F1F14;   /* status: all good, running low, in arrears */
+  --muted:#6B5B4E; --line:#D9CBBB; --surface:#FFFFFF;
   --font:"Nunito","Trebuchet MS",Verdana,sans-serif;
+  --serif:"Lora",Georgia,serif;
 }
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:16px 20px;display:flex;flex-direction:column;gap:12px;background:var(--bg);color:var(--text);font:16px/1.45 var(--font)}
-h1{margin:0;font-size:24px;font-weight:800}
-.tag,.small{color:var(--muted);font-size:16px}
-.hero{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.big{font-size:88px;font-weight:800;line-height:1}
-body.owe .big{color:var(--owe)}
-.status{display:flex;align-items:center;gap:8px;font-weight:700;padding:10px 12px;border-radius:10px;background:var(--good-bg);color:var(--good)}
-.status.low,body.low .status{background:var(--low-bg);color:var(--low)}
-.status.owe,body.owe .status{background:var(--owe-bg);color:var(--owe)}
-button{font:inherit;font-weight:700;border-radius:12px;cursor:pointer}
-.main{min-height:56px;padding:0 20px;background:var(--brand);color:#fff;border:0;font-size:18px}
-.main:active{background:#4E2C1B}
-.sec{min-height:44px;padding:0 16px;background:transparent;color:var(--brand);border:2px solid var(--brand)}
-.sec:active{background:var(--line)}
-.pay{min-height:48px;padding:0 20px;background:var(--owe);color:#fff;border:0}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible{outline:3px solid var(--low);outline-offset:2px}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:16px/1.4 var(--font)}
+main{flex:1;display:flex;flex-direction:column;gap:14px;padding:12px 16px}
+.small{color:var(--muted);font-size:16px}
+/* Header */
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.wordmark{font:700 32px/1 var(--serif);color:var(--text)}
+.wordmark span{font:400 32px/1 var(--font);color:var(--caramel)}
+.sub{color:var(--muted);font-size:16px;margin-top:2px}
+.iconbtn{width:44px;height:44px;border:0;background:none;color:var(--text);border-radius:50%;display:grid;place-items:center}
+/* Status card */
+.statuscard{border:3px solid var(--good);border-radius:16px;overflow:hidden;background:var(--surface)}
+.strip{display:flex;align-items:center;gap:8px;background:var(--good);color:#fff;font-weight:800;padding:8px 14px}
+.statuscard.low{border-color:var(--low)}.statuscard.low .strip{background:var(--low)}
+.statuscard.owe{border-color:var(--owe)}.statuscard.owe .strip{background:var(--owe)}
+.count{display:flex;align-items:center;gap:14px;padding:10px 16px}
+.big{font:800 72px/1 var(--font)}
+.statuscard.owe .big{color:var(--owe)}
+/* Tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{min-height:112px;border:0;border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;font:inherit;cursor:pointer;color:#fff}
+.tile b{font-size:20px;font-weight:800}
+.tile.espresso{background:var(--espresso)}
+.tile.caramel{background:var(--caramel)}
+.tile.latte{background:var(--latte);color:var(--text);border:2px solid var(--line)}
+.tile.owe{background:var(--owe)}
+.tile:disabled{background:var(--latte);color:var(--muted);border:2px dashed var(--line);cursor:default}
+.tile:active{filter:brightness(.9)}
+.badge{align-self:flex-start;font-size:16px;font-weight:700;padding:2px 12px;border-radius:999px;background:rgba(0,0,0,.35);color:#fff}
+.tile.latte .badge,.tile:disabled .badge{background:var(--surface);color:var(--text)}
+/* Pills (second buttons) */
+.pills{display:flex;gap:10px}
+.pill{min-height:44px;padding:0 18px;display:flex;align-items:center;gap:8px;border:2px solid var(--muted);border-radius:999px;background:var(--latte);color:var(--text);font:700 16px var(--font);cursor:pointer}
+.pill:disabled{opacity:.45;cursor:default}
+/* Form */
 .field label{display:block;font-weight:700;margin-bottom:4px}
 .field input{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:10px}
-.field input:focus{border-color:var(--brand);outline:none}
+.field input:focus{border-color:var(--caramel);outline:none}
 .field.error input{border-color:var(--owe)}
 .error-text{display:flex;align-items:center;gap:6px;color:var(--owe);font-weight:700;margin-top:4px}
+button:focus-visible{outline:3px solid var(--caramel);outline-offset:2px}
+/* Tab bar */
+.tabbar{display:flex;justify-content:space-around;background:var(--latte);border-top:1px solid var(--line);padding:6px 0 8px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;color:var(--muted);font-size:16px;border:0;background:none;font-family:inherit}
+.tab .ic{padding:2px 18px;border-radius:999px}
+.tab.on{color:var(--espresso);font-weight:800}.tab.on .ic{background:#E2CDB6}
 .icon{width:24px;height:24px;flex:none}
+.tile .icon{width:32px;height:32px}
