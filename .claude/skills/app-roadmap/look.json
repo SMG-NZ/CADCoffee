@@ -1,0 +1,32 @@
+{
+ "logo": {
+  "alt": "EDme logo",
+  "w": 188,
+  "h": 40,
+  "src": "data:image/png;base64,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"
+ },
+ "bg": "#fcfbfa",
+ "ink": "#333333",
+ "mute": "#666666",
+ "rule": "#eaeaea",
+ "soft": "#fdeeed",
+ "edge": "#cfcfcf",
+ "prop": "#8a5a00",
+ "propbg": "#fbf1dc",
+ "hand": "#e4322c",
+ "ok": "#2f7d4f",
+ "sky": "#e4322c",
+ "sun": "#e4322c",
+ "sunink": "#ffffff",
+ "now": "#2f3034",
+ "nowink": "#ffffff",
+ "next": "#ffffff",
+ "nextink": "#c4231e",
+ "nextline": "#e4322c",
+ "later": "#f4f3f1",
+ "laterink": "#666666",
+ "laterline": "#8a8a8a",
+ "ray": "#c4231e",
+ "font": "Raleway",
+ "r": "3px"
+}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub in Five Minutes</title>
+<meta name="claude:search" content="A self-paced, step-by-step tutorial that teaches the basics of Git and GitHub for team projects: repository, commit, branch, push, pull request, merge and merge conflicts. Each step updates a large branch diagram and shows what to ask Claude Code to do. Ends with a short multiple-choice quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and clear for busy clinicians
+   IDEA a transit-map style branch diagram: main is the trunk line, each teammate's branch a parallel track that rejoins
+   PICTURE the live branch diagram, redrawn at each step (commits, branches, push, PR, merge, conflict)
+   COLOUR white ground, black ink, concrete grey planes, safety yellow for "your" branch, red only for conflict
+   TYPE Hanken Grotesk throughout
+   LAYOUT laptop: diagram left (wide), step card right; phone: title, diagram, card, then quiz */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111110,#f2f2ee);--con:light-dark(#d8d8d4,#2e2e2c);--soft:light-dark(#f0f0ed,#242423);--mute:light-dark(#5e5e5a,#a9a9a3);--you:#ffe600;--red:light-dark(#c8102e,#ff5a6e);--g1:light-dark(#8c8c87,#7a7a75);--g2:light-dark(#6a6a66,#9a9a94);--g3:light-dark(#a8a8a3,#62625e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.lede{margin:0;max-width:62ch;color:var(--mute)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.dots button{font:500 14px/1 inherit;font-family:inherit;padding:0 14px;height:44px;border-radius:22px;border:1.5px solid var(--con);background:var(--bg);color:var(--ink);cursor:pointer}
+.dots button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots button.seen{border-color:var(--ink)}
+.dots button:focus-visible,.nav button:focus-visible,.opt:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:stretch;padding-top:12px}
+.figbox{background:var(--soft);border-radius:6px;display:flex;flex-direction:column}
+.fig{position:relative;min-height:360px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 16px 14px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink)}
+.legend i.full{background:var(--ink)}
+.legend i.bar{width:22px;height:8px;border-radius:4px;background:var(--you);border:1.5px solid var(--ink)}
+.card{display:flex;flex-direction:column}
+.count{font-size:14px;color:var(--mute);margin:0 0 4px}
+.card h2{font-size:clamp(26px,3vw,34px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+.card p{margin:0 0 12px}
+.like{border-left:4px solid var(--you);padding:4px 0 4px 12px;margin:4px 0 14px;color:var(--ink)}
+.say{background:var(--ink);color:var(--bg);border-radius:6px;padding:12px 14px;margin:0 0 10px}
+.say b{display:block;font-size:14px;font-weight:500;opacity:.75}
+.runs{font-size:14px;color:var(--mute);margin:0 0 10px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:var(--soft);padding:1px 5px;border-radius:3px}
+pre{overflow-x:auto;background:var(--soft);padding:10px 12px;border-radius:6px;margin:0 0 12px;line-height:1.45}
+.card ol{margin:0 0 12px;padding-left:22px}.card li{margin-bottom:6px}
+.nav{display:flex;gap:10px;margin-top:auto;padding-top:10px}
+.nav button{font:700 16px/1 "Hanken Grotesk",system-ui,sans-serif;height:48px;padding:0 22px;border-radius:24px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.nav .next{background:var(--you);color:#111110;border-color:#111110}
+.nav button:disabled{opacity:.35;cursor:default}
+.quiz{border-top:10px solid var(--ink);margin-top:clamp(24px,4vw,48px)}
+.quiz h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin-top:24px}
+.q h3{font-size:17px;margin:0 0 10px;line-height:1.35}
+.opt{display:block;width:100%;text-align:left;font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--con);border-radius:6px;padding:11px 14px;margin-bottom:8px;cursor:pointer;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--you);color:#111110;border-color:#111110;font-weight:700}
+.opt.wrong{border-color:var(--red);color:var(--red)}
+.why{font-size:15px;color:var(--mute);margin:2px 0 0;min-height:0}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px;font-size:20px;font-weight:700}
+.score button{font:700 16px/1 "Hanken Grotesk",system-ui,sans-serif;height:44px;padding:0 20px;border-radius:22px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}}
+@media(max-width:600px){.qs{grid-template-columns:minmax(0,1fr)}.dots button{padding:0 11px}.fig{min-height:260px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pulse{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.35)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>GitHub in five minutes</h1>
+  <p class="lede">Everything you need to work as a team of four for the hackathon. Eight short steps, then a quick quiz. Claude Code types the git commands for you; you just need to know what to ask for.</p>
+  <nav class="dots" id="dots" aria-label="Steps"></nav>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <section class="stage">
+    <div class="figbox">
+      <div class="fig"><svg id="g" role="img" aria-label="Branch diagram for the current step"></svg></div>
+      <div class="legend">
+        <span><i class="full"></i>commit saved on GitHub</span>
+        <span><i></i>commit only on your computer</span>
+        <span><i class="bar"></i>your branch</span>
+      </div>
+    </div>
+    <article class="card" aria-live="polite">
+      <p class="count" id="count"></p>
+      <h2 id="title"></h2>
+      <div id="body"></div>
+      <div class="nav">
+        <button id="back" type="button">Back</button>
+        <button id="next" class="next" type="button">Next</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="quiz" id="quiz">
+    <div style="padding-top:28px">
+      <h2>Quick check</h2>
+      <p class="lede">Seven questions. Tap an answer to see if you're right.</p>
+      <div class="qs" id="qs"></div>
+      <div class="score"><span id="score">0 of 7 answered</span><button id="reset" type="button">Try again</button></div>
+    </div>
+  </section>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap">EDme Hackathon, Christchurch. Names in the diagram (Sarah, Tom, Mere, Raj) are examples.</div></footer>
+
+<script>
+{
+const steps=[
+ {t:'Repository',h:'A repository (repo) is your team\'s project folder, stored on GitHub. It holds every file and the full history of every change. Each team gets one repo, copied from the hackathon template.',
+  like:'Like a patient\'s chart: one shared record that everyone writes into, where nothing is ever lost.',
+  say:'Show me what\'s in this repo and explain the key files.',
+  extra:'<p>The main line is called <b>main</b>. It\'s the team\'s official, working version.</p>'},
+ {t:'Commit',h:'A commit is a saved snapshot of your work, with a short note saying what changed. Commit every time a small thing works. If something breaks later, you can go back to any commit.',
+  like:'Like a signed, timed entry in the notes: you can always see who changed what, and when.',
+  say:'Commit this with a short message.',runs:'git add .  then  git commit -m "Add triage form"'},
+ {t:'Branch',h:'A branch is your own line of work, split off from main. You can change anything on it without disturbing your teammates. Never work directly on main.',
+  like:'Like drafting a discharge summary before it\'s filed: the official record stays clean until your work is checked.',
+  say:'Create my branch sprint1-sarah.',runs:'git checkout -b sprint1-sarah',
+  extra:'<p>Name it <code>sprint&lt;N&gt;-&lt;yourname&gt;</code>, for example <code>sprint1-sarah</code>.</p>'},
+ {t:'Push',h:'Your commits start on the computer you\'re working on (hollow dots). Pushing uploads them to GitHub (solid dots), so your team can see them and nothing is lost.',
+  like:'Like saving a note into the system, rather than leaving it typed on an open screen.',
+  say:'Push my branch to GitHub.',runs:'git push -u origin sprint1-sarah',
+  extra:'<p>Claude Code\'s cloud workspace is temporary. <b>Push at least every hour and before any break.</b></p>'},
+ {t:'Pull request',h:'At the end of a sprint you open a pull request (PR): a request to pull your branch\'s changes into main. It shows exactly what you changed, so the merge lead can check it first.',
+  like:'Like a referral: here\'s what I\'ve done, please review it and accept it.',
+  say:'Open a pull request from my branch into main.',
+  extra:'<p>Don\'t confuse it with plain <b>pull</b>, which means downloading the latest changes from GitHub.</p>'},
+ {t:'Merge',h:'The merge lead merges each pull request, combining everyone\'s work into main. Main is now the team\'s latest working version.',
+  like:'Like the consultant signing off the plan once the whole team\'s input is in.',
+  say:'(Merge lead) Merge Sarah\'s pull request into main.',
+  extra:'<p>Then the merge lead updates <code>PROJECT_STATE.md</code>: what works, what\'s broken, what\'s next.</p>'},
+ {t:'Merge conflicts',h:'A conflict happens when two people changed the same lines of the same file. Git can\'t guess which version is right, so it stops and asks a human.',
+  like:'Like two clinicians writing different doses on the same chart line: someone has to stop and decide.',
+  say:'Explain this merge conflict in plain language before changing anything.',
+  extra:'<pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; Sarah\n  &lt;h1&gt;Triage helper&lt;/h1&gt;\n=======\n  &lt;h1&gt;ED Triage Tool&lt;/h1&gt;\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; Raj</pre><p><b>Prevent it:</b> in <code>ROADMAP.md</code> each feature has one owner and, ideally, its own file or folder. Stay in your own files. If you must touch a shared file, tell the team first.</p>'},
+ {t:'Your sprint routine',h:'You rarely type git commands yourself. Ask Claude in plain words, then check what it did.',
+  like:null,
+  say:'Start sprint 2: update from main and create my branch sprint2-sarah.',
+  extra:'<ol><li><b>Start:</b> update from main, create your <code>sprint&lt;N&gt;-name</code> branch.</li><li><b>During:</b> commit whenever something small works. Push often.</li><li><b>End:</b> open a pull request into main.</li><li><b>Merge lead:</b> merges the PRs and updates <code>PROJECT_STATE.md</code>.</li></ol>'}
+];
+const qs=[
+ {q:'You\'ve just got a small feature working. What should you ask Claude to do?',o:['Commit it with a short message','Merge it into main','Delete your branch and start again'],a:0,w:'Commit small working steps often. Merging is the merge lead\'s job at sprint end.'},
+ {q:'Where should you do your sprint work?',o:['Directly on main','On your own branch, e.g. sprint1-sarah','On a teammate\'s branch'],a:1,w:'Your own branch keeps main clean and keeps you out of each other\'s way.'},
+ {q:'Your commits are only on your computer. What makes them visible to your team?',o:['Commit','Pull','Push'],a:2,w:'Push uploads your commits to GitHub.'},
+ {q:'What is a pull request?',o:['Downloading the latest code from GitHub','A request to review and merge your branch into main','An error message from Git'],a:1,w:'A PR asks the merge lead to bring your branch\'s changes into main.'},
+ {q:'Which best prevents merge conflicts?',o:['Each feature has one owner and its own files, as set in ROADMAP.md','Everyone edits the same file, but quickly','Committing less often'],a:0,w:'Conflicts come from two people changing the same lines. Ownership avoids that.'},
+ {q:'Claude reports a merge conflict. What do you do?',o:['Tell Claude to keep your version and move on','Stop, ask Claude to explain which lines clash, and agree a fix with your teammate','Ignore it, it will sort itself out'],a:1,w:'A conflict needs a human decision. Understand it first, then decide together.'},
+ {q:'Sprint 2 is about to start. What first?',o:['Keep working on sprint1-sarah','Update from main, then create sprint2-sarah','Open a pull request'],a:1,w:'Start each sprint from the latest main so you have everyone\'s merged work.'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=0;const seen=new Set([0]);
+try{const s=+localStorage.getItem('gh5-step');if(s>=0&&s<steps.length)cur=s}catch(e){}
+const svg=$('g');
+
+const lanes=[
+ {n:'sprint1-sarah',s:'sarah',y:.16,c:'var(--you)',you:1,m:.70},
+ {n:'sprint1-tom',s:'tom',y:.34,c:'var(--g1)',m:.75},
+ {n:'sprint1-mere',s:'mere',y:.74,c:'var(--g2)',m:.80},
+ {n:'sprint1-raj',s:'raj',y:.90,c:'var(--g3)',m:.85,clash:1}
+];
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const nar=W<520,L=nar?58:118,R=nar?16:28,top=18,bot=18;
+ const X=t=>L+t*(W-L-R),Y=f=>top+f*(H-top-bot),yM=Y(.54);
+ const st=cur;let o='';
+ const lab=(x,y,txt,anc,col,w)=>`<text x="${x}" y="${y}" text-anchor="${anc||'start'}" font-size="14" font-weight="${w||500}" fill="${col||'var(--ink)'}">${esc(txt)}</text>`;
+ const dot=(x,y,solid,cls)=>`<circle class="${cls||''}" cx="${x}" cy="${y}" r="${nar?6:7.5}" fill="${solid?'var(--ink)':'var(--soft)'}" stroke="var(--ink)" stroke-width="3"/>`;
+ const showB=st>=2,merged=st>=5;
+ // main line
+ o+=`<line x1="${X(0)}" y1="${yM}" x2="${X(1)}" y2="${yM}" stroke="var(--ink)" stroke-width="${nar?7:9}" stroke-linecap="round"/>`;
+ o+=lab(8,yM+5,'main','start','var(--ink)',800);
+ // branches
+ if(showB){for(const b of lanes){
+   const y=Y(b.y),x0=X(.14),x1=X(.22);
+   let d=`M${x0},${yM} C${X(.18)},${yM} ${X(.18)},${y} ${x1},${y} L${X(.64)},${y}`;
+   if(merged)d+=` C${X(b.m-.03)},${y} ${X(b.m-.03)},${yM} ${X(b.m)},${yM}`;
+   if(b.you)o+=`<path d="${d}" fill="none" stroke="#111110" stroke-width="${nar?9:12}" stroke-linecap="round"/>`;
+   o+=`<path d="${d}" fill="none" stroke="${b.c}" stroke-width="${nar?5:7}" stroke-linecap="round"/>`;
+   o+=lab(8,y+5,nar?b.s:b.n,'start',b.you?'var(--ink)':'var(--mute)',b.you?800:500);
+ }}
+ // main commits
+ const mc=[.03,.10];if(st>=7)mc.push(.92);
+ mc.forEach((t,i)=>o+=dot(X(t),yM,true,st===1&&i===1?'pulse':''));
+ if(st===0)o+=lab(X(.03),yM-18,'starting files from the template','start');
+ if(st===1)o+=lab(X(.10),yM-20,'"Add home page"','start','var(--ink)',700);
+ // branch commits
+ if(showB){for(const b of lanes){const y=Y(b.y);for(const t of[.32,.44,.56]){const solid=!b.you||st>=3;o+=dot(X(t),y,solid,b.you&&st===3&&t===.56?'pulse':'')}}}
+ if(st===2)o+=lab(X(.58)+14,Y(.16)+5,'only on your computer','start','var(--ink)',700);
+ if(st===3){const x=X(.60)+6,y=Y(.16);o+=`<path d="M${x+10},${y+4} L${x+10},${y-10} M${x+4},${y-4} L${x+10},${y-11} L${x+16},${y-4}" stroke="var(--ink)" stroke-width="2.5" fill="none"/>`+lab(x+24,y+5,'pushed to GitHub','start','var(--ink)',700)}
+ // PR badges
+ if(st===4){for(const b of lanes){const y=Y(b.y),x=X(.64)+8;o+=`<rect x="${x}" y="${y-13}" width="38" height="26" rx="13" fill="${b.you?'var(--you)':'var(--soft)'}" stroke="var(--ink)" stroke-width="2"/><text x="${x+19}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#111110" style="stroke:none">PR</text>`}
+   if(!nar)o+=lab(X(.64)+54,Y(.16)+5,'please review','start','var(--ink)',700)}
+ // merges
+ if(merged){for(const b of lanes){const x=X(b.m),bad=st===6&&b.clash;
+   if(bad)o+=`<circle cx="${x}" cy="${yM}" r="${nar?13:16}" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+   o+=`<circle cx="${x}" cy="${yM}" r="${nar?6:7.5}" fill="${bad?'var(--red)':'var(--ink)'}" stroke="var(--ink)" stroke-width="3"/>`}
+   if(st===5)o+=lab(X(.99),yM+30,'all merged into main','end','var(--ink)',700);
+   if(st===6){o+=lab(X(.99),yM-(nar?24:48),nar?'conflict!':'conflict: Sarah and Raj','end','var(--red)',800);if(!nar)o+=lab(X(.99),yM-30,'both changed the same heading','end','var(--red)',500);
+     o+=`<circle cx="${X(.44)}" cy="${Y(.16)}" r="${nar?11:13}" fill="none" stroke="var(--red)" stroke-width="2.5"/><circle cx="${X(.44)}" cy="${Y(.90)}" r="${nar?11:13}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`}
+ }
+ if(st===7){const y=Y(.16),d=`M${X(.88)},${yM} C${X(.92)},${yM} ${X(.92)},${y} ${X(.96)},${y} L${X(1)},${y}`;
+   o+=`<path d="${d}" fill="none" stroke="#111110" stroke-width="${nar?9:12}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--you)" stroke-width="${nar?5:7}" stroke-linecap="round"/>`;
+   o+=lab(X(1),y-16,'sprint2-sarah','end','var(--ink)',800)}
+ svg.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+function render(){
+ const s=steps[cur];seen.add(cur);
+ $('count').textContent=`Step ${cur+1} of ${steps.length}`;
+ $('title').textContent=s.t;
+ $('body').innerHTML=`<p>${esc(s.h)}</p>${s.extra||''}${s.like?`<p class="like">${esc(s.like)}</p>`:''}<div class="say"><b>Say to Claude</b>"${esc(s.say)}"</div>${s.runs?`<p class="runs">Claude runs: <code>${esc(s.runs)}</code></p>`:''}`;
+ $('dots').innerHTML=steps.map((x,i)=>`<button type="button" data-i="${i}" class="${seen.has(i)?'seen':''}" ${i===cur?'aria-current="step"':''}>${esc(x.t)}</button>`).join('')+`<button type="button" data-q="1">Quiz</button>`;
+ $('back').disabled=cur===0;
+ $('next').textContent=cur===steps.length-1?'Take the quiz':'Next';
+ try{localStorage.setItem('gh5-step',cur)}catch(e){}
+ draw();
+}
+function go(i){cur=Math.max(0,Math.min(steps.length-1,i));render()}
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q){$('quiz').scrollIntoView({behavior:'smooth'});return}go(+b.dataset.i)});
+$('back').addEventListener('click',()=>go(cur-1));
+$('next').addEventListener('click',()=>{if(cur===steps.length-1)$('quiz').scrollIntoView({behavior:'smooth'});else go(cur+1)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+const ans={};
+function quiz(){
+ $('qs').innerHTML=qs.map((q,i)=>{const a=ans[i];return `<div class="q"><h3>${i+1}. ${esc(q.q)}</h3>${q.o.map((o,j)=>{let c='';if(a!==undefined){if(j===q.a)c='right';else if(j===a)c='wrong'}return `<button type="button" class="opt ${c}" data-q="${i}" data-o="${j}" ${a!==undefined?'disabled':''}>${j===q.a&&a!==undefined?'✓ ':''}${esc(o)}</button>`}).join('')}${a!==undefined?`<p class="why">${a===q.a?'Correct. ':'Not quite. '}${esc(q.w)}</p>`:''}</div>`}).join('');
+ const n=Object.keys(ans).length,r=qs.filter((q,i)=>ans[i]===q.a).length;
+ $('score').textContent=n<qs.length?`${n} of ${qs.length} answered, ${r} correct`:(r===qs.length?`${r} of ${qs.length}. You're ready to build.`:`${r} of ${qs.length} correct. Revisit the steps above, then try again.`);
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;ans[+b.dataset.q]=+b.dataset.o;quiz()});
+$('reset').addEventListener('click',()=>{for(const k in ans)delete ans[k];quiz()});
+render();quiz();
+}
+</script>
+</body>
+</html>

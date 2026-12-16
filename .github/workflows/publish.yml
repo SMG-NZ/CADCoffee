@@ -1,0 +1,76 @@
+# Publishes this app to GitHub Pages every time `main` changes.
+#
+#   main branch -> https://<organisation>.github.io/<repo-name>/
+#   (other branches are not published; open index.html on your laptop to try them)
+#
+# Only web files (HTML, CSS, JavaScript, images, fonts, JSON) are published.
+# Markdown, docs/, .claude/ and .github/ stay in GitHub.
+# Publishing stops if a file looks like it contains a password or API key.
+#
+# One-time setup in each new repo made from this template:
+#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+#
+# On a free GitHub plan, Pages only works while the repo is public.
+name: Publish app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    # The template repo itself is never published; repos made from it are.
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Collect the web files
+        run: |
+          mkdir -p /tmp/site
+          find . -type f \
+            -not -path './.git/*' -not -path './.github/*' -not -path './.claude/*' \
+            -not -path './docs/*' -not -path './node_modules/*' \
+            \( -iname '*.html' -o -iname '*.htm' -o -iname '*.css' -o -iname '*.js' -o -iname '*.mjs' \
+               -o -iname '*.json' -o -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.gif' \
+               -o -iname '*.svg' -o -iname '*.webp' -o -iname '*.ico' -o -iname '*.woff' -o -iname '*.woff2' \
+               -o -iname '*.mp3' -o -iname '*.wav' -o -iname '*.mp4' -o -iname '*.webm' -o -iname '*.txt' -o -iname '*.csv' \) \
+            -not -name 'package.json' -not -name 'package-lock.json' -not -name '.env*' \
+            -print0 | xargs -0 -r cp --parents -t /tmp/site
+          if [ ! -f /tmp/site/index.html ]; then
+            echo "::warning::No index.html at the top of the repo, so the main link will show a 404 until you add one."
+          fi
+          echo "Files to publish:"; (cd /tmp/site && find . -type f | sort)
+
+      - name: Check for passwords and API keys
+        run: |
+          pattern='(sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
+          if grep -rEIl "$pattern" /tmp/site; then
+            echo "::error::The files above look like they contain an API key or password. Remove it, then push again. Ask Claude: 'Remove the API key from my code.'"
+            exit 1
+          fi
+
+      - name: Check GitHub Pages is switched on
+        uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/site
+
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v4

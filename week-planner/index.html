@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week planner</title>
+<meta name="claude:search" content="A phone-first family week planner prototype, stage 1: a made-up family, each person's usual times for their day types, and a plan saved on this phone only. Calm navy and teal look, like a tidy roster app.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F7F9,#11161F);--card:light-dark(#fff,#1A212D);--ink:light-dark(#1B2A41,#E8ECF2);--soft:light-dark(#5A6B82,#9AA8BC);--line:light-dark(#E3E7EC,#2A3342);--head:#1B2A41;--teal:#0F766E;--tint:light-dark(#E6F4F1,#12332F);--red:#D92D20}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff;padding:18px 16px 0}
+header h1{margin:0;font-size:32px;line-height:1.05}
+header p{margin:6px 0 12px;opacity:.8;font-size:14px}
+nav{display:flex;gap:4px}
+nav button{flex:auto;background:none;border:0;color:#fff;opacity:.7;font:inherit;font-size:15px;font-weight:600;padding:12px 4px;white-space:nowrap;border-bottom:3px solid transparent;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{opacity:1;border-color:#5EEAD4}
+main{max-width:640px;margin:0 auto;padding:12px}
+.status{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;color:var(--soft);margin:4px 2px 12px;flex-wrap:wrap}
+.status b{color:var(--teal)}
+.card{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 2px #0002}
+.card h2{margin:0 0 6px;font-size:13px;color:var(--soft);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.pill{background:var(--tint);color:var(--teal);border-radius:999px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.who{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.who button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;min-height:44px;cursor:pointer}
+.who .role{font-size:13px;opacity:.75}
+.who button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.type{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.type:first-of-type{border-top:0}
+input{font:16px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 6px;width:100%;min-height:44px}
+input:focus-visible,button:focus-visible{outline:3px solid #5EEAD4;outline-offset:2px}
+.lbl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;font-size:13px;color:var(--soft)}
+.x{background:none;border:0;color:var(--soft);font-size:22px;min-height:44px;cursor:pointer}
+.btn{display:block;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:0;background:var(--teal);color:#fff;font:inherit;font-weight:600;min-height:44px;cursor:pointer}
+.ghost{background:none;color:var(--teal);border:1px solid var(--teal)}
+.note{font-size:13px;color:var(--soft)}
+.off{font-size:13px;color:var(--soft);grid-column:2/4}
+.dlg{border:2px solid var(--red);border-radius:12px;padding:12px;margin-top:10px;background:var(--card)}
+.dlg div{display:flex;gap:8px}.dlg .btn{margin-top:8px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.day{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 2px;font:inherit;font-size:12px;min-height:72px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.day b{font-size:13px}.day .ty{color:var(--teal);font-weight:600;font-size:12px;line-height:1.1}
+.day .tm{color:var(--soft);font-size:11px;line-height:1.1}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
+.act:first-of-type{border-top:0}
+.act .wide{grid-column:2/4}
+.lift{padding:9px 10px;border-radius:10px;margin-top:8px;background:var(--bg);border-left:4px solid var(--teal)}
+.lift.red{border-left-color:var(--red);background:light-dark(#FDECEA,#3A1D1B)}
+.lift.on{border-left-color:var(--teal)}.lift .by{color:var(--teal);font-weight:600}
+.lift .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lift .acts button{border:1px solid var(--teal);background:var(--card);color:var(--teal);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;min-height:44px;cursor:pointer}
+.lift .acts button.go{background:var(--teal);color:#fff}
+.lift .free{font-size:13px;color:var(--soft)}.lift.red .free{color:var(--red);font-weight:600}
+select{font:16px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 6px;width:100%;min-height:44px}
+.sun[hidden]{display:none}
+.sun{display:block;width:100%;margin:0 0 10px;padding:10px 12px;border:0;border-radius:10px;background:var(--teal);color:#fff;font:inherit;font-weight:600;text-align:left;min-height:44px;cursor:pointer}
+footer{max-width:640px;margin:0 auto;padding:8px 14px 28px;font-size:13px;color:var(--soft)}
+footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Week planner</h1>
+  <p>Learning prototype · made-up family</p>
+  <button class="sun" id="sunday" hidden>It's Sunday: plan next week →</button>
+  <nav role="tablist">
+    <button id="t-family" role="tab" aria-selected="true" data-tab="family">Family</button>
+    <button id="t-times" role="tab" aria-selected="false" data-tab="times">Usual times</button>
+    <button id="t-rosters" role="tab" aria-selected="false" data-tab="rosters">Rosters</button>
+    <button id="t-acts" role="tab" aria-selected="false" data-tab="acts">Activities</button>
+    <button id="t-week" role="tab" aria-selected="false" data-tab="week">Week</button>
+  </nav>
+</header>
+<main>
+  <div class="status"><span id="saved">Saved on this phone only</span><span>Made-up family</span></div>
+  <div id="view"></div>
+</main>
+<footer>
+  Prototype for the Week planner team. Nothing leaves this phone. Plan and roadmap: <a href="https://claude.ai/artifact/SxtUJcRkB6nP14JXW9VBEG">Week planner board</a>.
+</footer>
+<script>
+{
+const KEY = 'weekplanner.v1';
+const sample = () => ({
+  v: 1,
+  people: [
+    {id:'alex', name:'Alex', role:'Parent', types:[
+      {id:'n', name:'Normal', start:'08:00', end:'17:00'},
+      {id:'o', name:'On call', start:'08:00', end:'18:00'},
+      {id:'l', name:'Late', start:'', end:''},
+      {id:'r', name:'RDO', start:'', end:''}]},
+    {id:'jo', name:'Jo', role:'Parent', types:[
+      {id:'n', name:'Normal', start:'08:30', end:'16:30'},
+      {id:'o', name:'On call', start:'08:00', end:'18:00'},
+      {id:'l', name:'Late', start:'', end:''},
+      {id:'r', name:'RDO', start:'', end:''}]},
+    {id:'mia', name:'Mia', role:'Au pair', types:[
+      {id:'w', name:'Working', start:'', end:''},
+      {id:'f', name:'Day off', start:'', end:''}]},
+    {id:'nana', name:'Nana', role:'Grandparent', types:[
+      {id:'a', name:'Can help', start:'', end:''}]},
+    {id:'ruby', name:'Ruby', role:'Child', types:[
+      {id:'s', name:'School', start:'08:45', end:'15:00'},
+      {id:'h', name:'Holiday', start:'', end:''}]},
+    {id:'finn', name:'Finn', role:'Child', types:[
+      {id:'s', name:'School', start:'08:45', end:'15:00'},
+      {id:'h', name:'Holiday', start:'', end:''}]}
+  ],
+  activities: [
+    {day:'Mon', time:'17:30', who:'Finn', what:'Water polo'},
+    {day:'Tue', time:'18:00', who:'Ruby', what:'Scouts'},
+    {day:'Wed', time:'16:30', who:'Finn', what:'Surf lifesaving'}
+  ],
+  savedAt: null
+});
+
+let data, tab = 'family', person = 'alex', confirmReset = false, storeOk = true;
+try { data = JSON.parse(localStorage.getItem(KEY)); } catch (e) { storeOk = false; }
+if (!data || data.v !== 1 || !Array.isArray(data.people)) data = sample();
+if (!data.roster) data.roster = {};
+if (!data.oneoffs) data.oneoffs = [];
+if (!data.taken) data.taken = {};
+let pickFor = null, askMe = null, link = null, sharing = false, copied = false;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const view = document.getElementById('view');
+const saved = document.getElementById('saved');
+const nice = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; const hh = h % 12 || 12; return m ? hh + ':' + String(m).padStart(2,'0') + ap : hh + ap; };
+const span = t => t.start && t.end ? nice(t.start) + ' to ' + nice(t.end) : (t.start || t.end ? 'Times half set' : 'Off, or set times');
+
+function save() {
+  data.savedAt = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(data)); storeOk = true; } catch (e) { storeOk = false; }
+  showSaved();
+}
+function showSaved() {
+  if (!storeOk) { saved.innerHTML = '<b style="color:var(--red)">Can\'t save on this phone</b>: changes last until you close the page'; return; }
+  const d = data.savedAt ? new Date(data.savedAt) : null;
+  saved.innerHTML = 'Saved on this phone only' + (d ? ' · <b>' + esc(d.toLocaleTimeString('en-NZ', {hour:'numeric', minute:'2-digit'})) + '</b>' : '');
+}
+
+function family() {
+  const groups = ['Parent','Au pair','Grandparent','Child'];
+  return '<div class="card"><h2>Who\'s in the plan</h2>' +
+    data.people.map(p => '<div class="row"><span><b>' + esc(p.name) + '</b> <span class="note">' + esc(p.role) + '</span></span><span class="pill">' + p.types.length + ' day types</span></div>').join('') +
+    '<p class="note">Kids are in the plan but don\'t use the app.</p></div>' +
+    '<div class="card"><h2>Regular activities, every week</h2>' +
+    data.activities.map(a => '<div class="row"><span>' + esc(a.day) + ' ' + esc(nice(a.time)) + ' · ' + esc(a.who) + ' ' + esc(a.what) + '</span></div>').join('') +
+    '<p class="note">Change these on the Activities tab.</p></div>' +
+    '<button class="btn ghost" id="toTimes">Set everyone\'s usual times</button>';
+}
+
+function times() {
+  const p = data.people.find(x => x.id === person) || data.people[0];
+  let h = '<div class="who">' + data.people.map(x => '<button data-person="' + esc(x.id) + '" aria-pressed="' + (x.id === p.id) + '">' + esc(x.name) + ' <small class="role">' + esc(x.role) + '</small></button>').join('') + '</div>';
+  h += '<div class="card"><h2>' + esc(p.name) + '\'s usual times · ' + esc(p.role) + '</h2><div class="lbl"><span>Day type</span><span>Start</span><span>Finish</span><span></span></div>';
+  h += p.types.map((t, i) =>
+    '<div class="type"><input aria-label="Day type name" data-i="' + i + '" data-f="name" value="' + esc(t.name) + '">' +
+    '<input type="time" aria-label="' + esc(t.name) + ' start" data-i="' + i + '" data-f="start" value="' + esc(t.start) + '">' +
+    '<input type="time" aria-label="' + esc(t.name) + ' finish" data-i="' + i + '" data-f="end" value="' + esc(t.end) + '">' +
+    '<button class="x" aria-label="Remove ' + esc(t.name) + '" data-del="' + i + '">×</button>' +
+    '<span></span><span class="off" id="s' + i + '">' + esc(span(t)) + '</span></div>').join('');
+  h += '<button class="btn" id="add">+ Add a day type</button>';
+  h += '<p class="note">These are defaults. In stage 2 you can change one day\'s times on the Rosters screen without changing them. Leave times empty for a day off.</p></div>';
+  h += confirmReset
+    ? '<div class="dlg"><b>Start again with the made-up family?</b><p class="note">Everything you changed on this phone is replaced.</p><div><button class="btn ghost" id="noReset">Keep my changes</button><button class="btn" style="background:var(--red)" id="yesReset">Start again</button></div></div>'
+    : '<button class="btn ghost" id="reset">Start again with the made-up family</button>';
+  return h;
+}
+
+// Next week: the Monday after today, Mon to Sun.
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function nextWeek() {
+  const d = new Date(); d.setHours(0,0,0,0);
+  d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7));
+  return DAYS.map((n, i) => { const x = new Date(d); x.setDate(d.getDate() + i); return {n, date: x.getDate(), iso: x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0')}; });
+}
+function rosters() {
+  const week = nextWeek();
+  return data.people.map(p => {
+    const r = data.roster[p.id] || {};
+    return '<div class="card"><h2>' + esc(p.name) + ' · ' + esc(p.role) + '</h2><div class="days">' + week.map(w => {
+      const t = p.types.find(x => x.id === r[w.n]);
+      const tm = t ? (t.start && t.end ? nice(t.start) + '–' + nice(t.end) : 'No times') : 'Tap to set';
+      return '<button class="day" data-rp="' + esc(p.id) + '" data-rd="' + w.n + '" aria-label="' + esc(p.name) + ' ' + w.n + ': ' + esc(t ? t.name : 'not set') + '"><b>' + w.n + ' ' + w.date + '</b><span class="ty">' + esc(t ? t.name : '–') + '</span><span class="tm">' + esc(tm) + '</span></button>';
+    }).join('') + '</div></div>';
+  }).join('') + '<p class="note">Next week, for everyone. Tap a day to step through that person\'s day types. Times come from Usual times.</p>';
+}
+
+function actRow(list, a, i, week) {
+  const opt = (vals, cur) => vals.map(v => '<option' + (v === cur ? ' selected' : '') + '>' + esc(v) + '</option>').join('');
+  const at = ' data-al="' + list + '" data-ai="' + i + '"';
+  const when = list === 'activities'
+    ? '<select aria-label="Day"' + at + ' data-af="day">' + opt(DAYS, a.day) + '</select>'
+    : '<input type="date" aria-label="Date"' + at + ' data-af="date" min="' + week[0].iso + '" max="' + week[6].iso + '" value="' + esc(a.date) + '">';
+  return '<div class="act">' + when +
+    '<input type="time" aria-label="Time"' + at + ' data-af="time" value="' + esc(a.time) + '">' +
+    '<button class="x" aria-label="Remove ' + esc(a.what) + '" data-adel="' + list + '" data-ai="' + i + '">×</button>' +
+    '<select aria-label="Who"' + at + ' data-af="who">' + opt(data.people.map(p => p.name), a.who) + '</select>' +
+    '<input class="wide" aria-label="What"' + at + ' data-af="what" value="' + esc(a.what) + '" placeholder="What">' + '</div>';
+}
+function acts() {
+  const week = nextWeek();
+  const inWeek = data.oneoffs.map((a, i) => [a, i]).filter(([a]) => a.date >= week[0].iso && a.date <= week[6].iso);
+  return '<div class="card"><h2>Regular activities, every week</h2>' +
+    data.activities.map((a, i) => actRow('activities', a, i, week)).join('') +
+    '<button class="btn" id="addAct">+ Add a regular activity</button></div>' +
+    '<div class="card"><h2>One-offs next week (Mon ' + week[0].date + ' to Sun ' + week[6].date + ')</h2>' +
+    (inWeek.length ? inWeek.map(([a, i]) => actRow('oneoffs', a, i, week)).join('') : '<p class="note">None yet. Birthdays, holidays and anything else that happens once.</p>') +
+    '<button class="btn" id="addOne">+ Add a one-off</button></div>';
+}
+
+// Next week's lifts: regular activities on their day, plus one-offs on their date.
+function lifts() {
+  const out = [];
+  nextWeek().forEach(w => {
+    data.activities.forEach((a, i) => { if (a.day === w.n) out.push({key: 'r' + i + '-' + w.iso, iso: w.iso, day: w.n, date: w.date, time: a.time, who: a.who, what: a.what}); });
+    data.oneoffs.forEach((a, i) => { if (a.date === w.iso) out.push({key: 'o' + i, iso: w.iso, day: w.n, date: w.date, time: a.time, who: a.who, what: a.what}); });
+  });
+  return out.sort((a, b) => a.iso.localeCompare(b.iso) || (a.time || '').localeCompare(b.time || ''));
+}
+// Grown-ups free for a lift. A grown-up is busy if the lift is inside that day's roster times.
+function whoFree(l) {
+  return data.people.filter(p => p.role !== 'Child').filter(p => {
+    const t = p.types.find(x => x.id === (data.roster[p.id] || {})[l.day]);
+    if (!t || !t.start || !t.end || !l.time) return true;
+    return !(l.time >= t.start && l.time < t.end);
+  }).map(p => p.name);
+}
+// Pack the whole plan into one link, so no server is needed.
+function planLink() {
+  const made = new Date().toISOString(), by = data.me || 'this phone';
+  const plan = {v: 1, made, by, people: data.people, roster: data.roster, activities: data.activities, oneoffs: data.oneoffs, taken: data.taken};
+  const packed = btoa(unescape(encodeURIComponent(JSON.stringify(plan)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return {url: location.href.split('#')[0] + '#plan=' + packed, made, by};
+}
+const madeText = l => 'Made ' + new Date(l.made).toLocaleString('en-NZ', {weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'}) + ' by ' + l.by;
+function shareCard() {
+  return '<div class="card"><h2>The week in a link</h2>' +
+    (link ? '<p><b>' + esc(madeText(link)) + '</b></p><input readonly aria-label="The week\'s link" value="' + esc(link.url) + '"><p class="note">The whole plan is packed into this link. Use the newest link: an old one may be out of date.</p>' : '<p class="note">Packs next week into one link. Nothing is sent.</p>') +
+    '<button class="btn" id="makeLink">' + (link ? 'Make a fresh link' : 'Make the week\'s link') + '</button>' +
+    (link ? '<button class="btn ghost" id="share">Share the week</button>' : '') + '</div>' + (sharing && link ? shareScreen() : '');
+}
+// The ready-made message: lifts by day, who's on each, and the newest link.
+function shareText() {
+  const all = lifts(), w = nextWeek();
+  let t = 'Week plan, Mon ' + w[0].date + ' to Sun ' + w[6].date + '\n' + madeText(link) + '\n';
+  w.forEach(d => {
+    const ls = all.filter(l => l.iso === d.iso); if (!ls.length) return;
+    t += '\n' + d.n + ' ' + d.date + '\n' + ls.map(l => '- ' + (nice(l.time) || 'No time') + ' ' + l.who + ' ' + (l.what || '') + ': ' + (data.taken[l.key] || 'NEEDS SOMEONE')).join('\n') + '\n';
+  });
+  const open = all.filter(l => !data.taken[l.key]).length;
+  return t + '\n' + (open ? open + ' lift' + (open > 1 ? 's' : '') + ' still need' + (open > 1 ? '' : 's') + ' someone.' : 'Every lift is covered.') + '\nUse the newest link: ' + link.url;
+}
+function shareScreen() {
+  return '<div class="card"><h2>Share</h2><textarea readonly aria-label="Message" rows="10" style="width:100%;font:14px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px">' + esc(shareText()) + '</textarea>' +
+    '<button class="btn" id="whatsapp">Open WhatsApp</button><button class="btn ghost" id="copy">' + (copied ? 'Copied' : 'Copy') + '</button>' +
+    '<p class="note">Nothing is sent until you send it in WhatsApp. You choose who gets it.</p></div>';
+}
+function week() {
+  const all = lifts();
+  const me = data.me ? '<div class="status"><span>You\'re <b>' + esc(data.me) + '</b> on this phone</span><button class="btn ghost" style="width:auto;margin:0;padding:8px 14px" id="notMe">Not you?</button></div>' : '';
+  if (!all.length) return me + shareCard() + '<div class="card"><p class="note">No lifts next week. Add activities on the Activities tab.</p></div>';
+  return me + nextWeek().filter(w => all.some(l => l.iso === w.iso)).map(w =>
+    '<div class="card"><h2>' + w.n + ' ' + w.date + '</h2>' + all.filter(l => l.iso === w.iso).map(l => {
+      const free = whoFree(l), by = data.taken[l.key];
+      let h = '<div class="lift' + (by ? ' on' : ' red') + '"><b>' + esc(nice(l.time) || 'No time') + '</b> · ' + esc(l.who) + ' ' + esc(l.what || '(no name)');
+      if (by) return h + '<div class="by">' + esc(by) + ' is on it</div><div class="acts"><button data-untake="' + esc(l.key) + '">Change</button></div></div>';
+      h += '<div class="free">' + (free.length ? 'Needs someone · free: ' + esc(free.join(', ')) : 'Nobody free') + '</div>';
+      const btns = names => names.map(n => '<button data-name="' + esc(n) + '" data-for="' + esc(l.key) + '">' + esc(n) + '</button>').join('');
+      if (askMe === l.key) h += '<div class="free">Who are you? (asked once)</div><div class="acts">' + btns(data.people.filter(p => p.role !== 'Child').map(p => p.name)).replace(/data-name/g, 'data-me') + '</div>';
+      else if (pickFor === l.key) h += '<div class="acts">' + (free.length ? btns(free) : '<span class="free">Nobody free to pick</span>') + '</div>';
+      else h += '<div class="acts"><button class="go" data-take="' + esc(l.key) + '">I\'ll do it</button><button data-pick="' + esc(l.key) + '">Pick who</button></div>';
+      return h + '</div>';
+    }).join('') + '</div>').join('') +
+    shareCard() + '<p class="note">Who\'s free comes from Rosters and Usual times. A day with no roster or no times counts as free.</p>';
+}
+
+function draw() {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  view.innerHTML = tab === 'family' ? family() : tab === 'rosters' ? rosters() : tab === 'acts' ? acts() : tab === 'week' ? week() : times();
+  showSaved();
+}
+
+document.querySelector('nav').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  tab = b.dataset.tab; confirmReset = false; draw();
+});
+
+view.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = data.people.find(x => x.id === person);
+  if (b.dataset.rp) {
+    const rp = data.people.find(x => x.id === b.dataset.rp), r = data.roster[rp.id] ||= {};
+    const i = rp.types.findIndex(x => x.id === r[b.dataset.rd]);
+    r[b.dataset.rd] = rp.types[(i + 1) % rp.types.length].id; save(); draw();
+  }
+  else if (b.id === 'addAct') { data.activities.push({day: 'Mon', time: '', who: data.people[0].name, what: ''}); save(); draw(); }
+  else if (b.id === 'addOne') { data.oneoffs.push({date: nextWeek()[0].iso, time: '', who: data.people[0].name, what: ''}); save(); draw(); }
+  else if (b.dataset.adel) { data[b.dataset.adel].splice(+b.dataset.ai, 1); save(); draw(); }
+  else if (b.dataset.take) { if (data.me) { data.taken[b.dataset.take] = data.me; save(); } else askMe = b.dataset.take; pickFor = null; draw(); }
+  else if (b.dataset.me) { data.me = b.dataset.me; data.taken[b.dataset.for] = data.me; askMe = null; save(); draw(); }
+  else if (b.dataset.pick) { pickFor = b.dataset.pick; askMe = null; draw(); }
+  else if (b.dataset.name) { data.taken[b.dataset.for] = b.dataset.name; pickFor = null; save(); draw(); }
+  else if (b.id === 'makeLink') { link = planLink(); copied = false; draw(); }
+  else if (b.id === 'share') { sharing = true; copied = false; draw(); }
+  else if (b.id === 'whatsapp') { window.open('https://wa.me/?text=' + encodeURIComponent(shareText()), '_blank'); }
+  else if (b.id === 'copy') { (navigator.clipboard ? navigator.clipboard.writeText(shareText()) : Promise.reject()).then(() => { copied = true; draw(); }, () => { const t = view.querySelector('textarea'); t.select(); document.execCommand('copy'); copied = true; draw(); }); }
+  else if (b.id === 'notMe') { delete data.me; save(); draw(); }
+  else if (b.dataset.untake) { delete data.taken[b.dataset.untake]; save(); draw(); }
+  else if (b.id === 'toTimes') { tab = 'times'; draw(); }
+  else if (b.dataset.person) { person = b.dataset.person; confirmReset = false; draw(); }
+  else if (b.id === 'add') { p.types.push({id: 't' + Date.now(), name: 'New day type', start: '', end: ''}); save(); draw(); }
+  else if (b.dataset.del != null) { p.types.splice(+b.dataset.del, 1); save(); draw(); }
+  else if (b.id === 'reset') { confirmReset = true; draw(); }
+  else if (b.id === 'noReset') { confirmReset = false; draw(); }
+  else if (b.id === 'yesReset') { data = sample(); confirmReset = false; save(); draw(); }
+});
+
+view.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.al) { data[el.dataset.al][+el.dataset.ai][el.dataset.af] = el.value; save(); return; }
+  if (el.dataset.f == null) return;
+  const p = data.people.find(x => x.id === person);
+  const t = p.types[+el.dataset.i]; t[el.dataset.f] = el.value;
+  const s = document.getElementById('s' + el.dataset.i); if (s) s.textContent = span(t);
+  save();
+});
+
+// Sunday banner. Add #sunday to the link to see it on other days.
+const sun = document.getElementById('sunday');
+sun.hidden = !(new Date().getDay() === 0 || location.hash === '#sunday');
+sun.addEventListener('click', () => { tab = 'rosters'; confirmReset = false; draw(); });
+
+draw();
+}
+</script>
+</body>
+</html>
