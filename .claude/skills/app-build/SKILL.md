@@ -65,7 +65,6 @@ Edits to anyone else's files are blocked. If that happens, don't look for a way 
 
 ## Always
 
-- "Learning prototype" on screen where users will see it.
 - No passwords, API keys or real patient data.
 - Never say something works if you haven't looked at it.
 - **Anything that shows a dose, a score, a calculation or clinical advice** is the one place to slow down. Work out three made-up examples by hand, including one at the edge of the normal range, and compare. Show on screen where the rule came from. If nobody in the team can confirm the source, the screen says "Example only".
