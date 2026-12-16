@@ -73,3 +73,6 @@ button:focus-visible{outline:3px solid var(--caramel);outline-offset:2px}
 /* The app's screen holder fills the phone, so the tab bar sits at the bottom. */
 #screen{flex:1;display:flex;flex-direction:column}
 .tabbar{position:sticky;bottom:0}
+/* More room at the top and bottom, clear of the iPhone notch and home bar */
+.header{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:14px}
+.tabbar{padding-top:10px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}

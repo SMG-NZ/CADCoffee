@@ -30,8 +30,8 @@ CAD.screens.home = function (el) {
       '<div class="tiles">' +
         '<button class="tile espresso" type="button" id="had">' + CAD.icon('cup') + '<b>Had a coffee</b><span class="badge">−1 credit</span></button>' +
         '<button class="tile caramel" type="button" data-go="topup">' + CAD.icon('plus') + '<b>Top up</b><span class="badge">Pack of ' + d.pack + '</span></button>' +
-        '<button class="tile latte" type="button" data-go="history">' + CAD.icon('list') + '<b>History</b><span class="badge">Last 10</span></button>' +
-        '<button class="tile owe" type="button" id="pay"' + (owe ? '' : ' disabled') + '>' + CAD.icon('bank') + '<b>Top up now</b></button>' +
+        '<button class="tile latte" type="button" data-go="history">' + CAD.icon('list') + '<b>History</b></button>' +
+        '<button class="tile ' + (owe ? 'owe' : 'latte') + '" type="button" id="pay">' + CAD.icon('bank') + '<b>Top up now</b></button>' +
       '</div>' +
       '<div class="pills"><button class="pill" type="button" id="undo"' + (d.undos.length ? '' : ' disabled') + '>' + CAD.icon('undo') + 'Undo' + (d.undos.length > 1 ? ' (' + d.undos.length + ')' : '') + '</button></div>' +
     '</main>' + CAD.tabbar('home');
@@ -55,6 +55,6 @@ CAD.screens.home = function (el) {
     CAD.go('home');
   };
 
-  // T8: in arrears, Top up now opens the bank.
+  // T8: Top up now opens the bank at any time. It turns red when you're in arrears.
   document.getElementById('pay').onclick = function () { CAD.bank.open(); };
 };
