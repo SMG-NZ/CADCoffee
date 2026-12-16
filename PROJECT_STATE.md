@@ -2,28 +2,30 @@
 
 Updated by the merge lead at the end of each sprint, after merging.
 
-**Last updated:** 15 Dec 2026, after stage 2 (tickets 4 to 8) was merged
+**Last updated:** 16 Dec 2026, after sprint 1 was built (T0 to T9), not yet merged into `main`
 
-The app is the **Week planner**, in `week-planner/`. It's a learning prototype with a made-up family. Plan and board copy: `week-planner/PLAN.md`.
+The app is **CADCoffee**: a personal tracker for prepaid coffee credits at the work machine. Learning prototype. Board link in `BOARD.md`.
 
-## What works
+## What works (checked in Chrome at phone size)
 
-- Made-up family and their usual times; saves on this phone only, with "Start again"
-- Rosters: tap each grown-up's days for next week (Greg: every grown-up has a roster)
-- Activities: edit regular ones, add one-offs for next week
-- Week tab: who's free for each lift; red until someone takes it; "I'll do it" and "Pick who"; "Not you?"
-- Sunday banner: "Plan next week" (add `#sunday` to the link to test)
+- Home: coffees left as a big number; Had a coffee takes off 1; saved on this phone after reloading
+- Status strip: green All good, amber Running low (or "Top up to get started" the first time), red "You owe $6 (2 coffees)"
+- Top up: filled in with the usual pack; a wrong number (0, blank, over 50) is caught; in arrears it explains what's paid off first
+- Undo: puts back the last coffee or top-up
+- History: last 10, newest first; "No coffees yet" when empty
+- Settings: price and pack size, with errors for silly numbers; iPhone Shortcut name and guide; Android bank list or own link (add `#android` to the link to try it)
 
-## What's broken or unfinished
+## Not checked yet
 
-- Not checked: reloading keeps everything; one-offs on the Week tab; a real Sunday
-- Holding a day on Rosters to change just that day's times isn't built yet
-- Times for Late shifts, Mia and Nana are blank
+- On a real iPhone: that Top up now runs the "Open bank" Shortcut
+- On a real Android phone: that Top up now opens the bank website
+- Times in History on a phone in NZ time (the test computer runs on UTC)
 
 ## Next steps
 
-- Stage 3, Share: 9 Week in a link, 10 Share screen, 11 Open the link, 12 Update your plan?
-- Then stage 4, Plans change, then test (13 to 15)
+- Merge into `main`, then open the live link on your phone and add it to the home screen
+- Sprint 2: use it for a few days and note where it gets in the way
+- Sprint 3: T10 Safety check and demo
 
 ## Sprint log
 

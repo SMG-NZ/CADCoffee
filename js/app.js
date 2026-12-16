@@ -13,16 +13,70 @@ CAD.go = function (name) {
   window.scrollTo(0, 0);
 };
 
-// A plain box for a screen that isn't built yet: its name, its owner, and Next.
-CAD.placeholder = function (el, title, ticket) {
-  var i = CAD.order.indexOf(CAD.current);
-  var next = CAD.order[(i + 1) % CAD.order.length];
-  el.innerHTML =
-    '<main>' +
-      '<div class="small">Learning prototype</div>' +
-      '<div class="card"><h1>' + title + '</h1>' +
-      '<p class="small">Not built yet: ' + ticket + ' (Sam)</p></div>' +
-      '<button class="btn-main" type="button" id="next">Next</button>' +
-    '</main>';
-  document.getElementById('next').onclick = function () { CAD.go(next); };
+// ---- Shared pieces every screen uses ----
+
+// Simple drawn icons (no emojis).
+CAD.icons = {
+  cup: '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v3M12 3v3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  undo: '<path d="M9 7L4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 0 12"/>',
+  bank: '<path d="M3 10l9-6 9 6z"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+  list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  tick: '<path d="M5 12l4 4 10-10"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>'
 };
+CAD.icon = function (name) {
+  return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CAD.icons[name] + '</svg>';
+};
+
+// Header for a screen other than Home: a Back button and its name.
+CAD.subhead = function (title) {
+  return '<div class="subhead"><button class="iconbtn" type="button" data-go="home" aria-label="Back">' +
+    CAD.icon('back') + '</button><h1>' + title + '</h1></div>';
+};
+
+// Tab bar along the bottom.
+CAD.tabbar = function (on) {
+  return '<nav class="tabbar">' + [['home', 'Home', 'home'], ['history', 'History', 'list'], ['settings', 'Settings', 'gear']]
+    .map(function (t) {
+      return '<button class="tab' + (t[0] === on ? ' on' : '') + '" type="button" data-go="' + t[0] + '">' +
+        '<span class="ic">' + CAD.icon(t[2]) + '</span>' + t[1] + '</button>';
+    }).join('') + '</nav>';
+};
+
+// Any button with data-go="screen" goes to that screen.
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-go]');
+  if (b) CAD.go(b.getAttribute('data-go'));
+});
+
+// Money: $6 or $7.50
+CAD.money = function (dollars) {
+  return '$' + (Math.round(dollars * 100) % 100 ? dollars.toFixed(2) : String(Math.round(dollars)));
+};
+
+// "today 9:12 am", "yesterday 2:40 pm" or "Mon 14 Dec 8:05 am"
+CAD.when = function (ms) {
+  var d = new Date(ms), now = new Date();
+  var time = d.toLocaleTimeString('en-NZ', { hour: 'numeric', minute: '2-digit' });
+  var day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  if (ms >= day) return 'today ' + time;
+  if (ms >= day - 864e5) return 'yesterday ' + time;
+  return d.toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + time;
+};
+
+// Remember how things were, so Undo can put them back.
+CAD.remember = function () {
+  CAD.data.undo = { credits: CAD.data.credits, log: CAD.data.log.slice() };
+};
+CAD.addToLog = function (type, n) {
+  CAD.data.log.unshift({ type: type, n: n, at: Date.now() });
+  CAD.data.log = CAD.data.log.slice(0, 10);
+};
+
+// Android phones can't use iPhone Shortcuts. Add #android to the link to try the Android version.
+CAD.isAndroid = /Android/i.test(navigator.userAgent) || location.hash === '#android';
