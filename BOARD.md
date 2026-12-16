@@ -6,7 +6,7 @@ The team's Whiteboard is where we decide what the app is, what it looks like and
 
 | Page | Agreed on | Who said yes |
 |------|-----------|--------------|
-| 1 Brief | | |
+| 1 Brief | 16 Dec 2026 | Sam |
 | 2 Style | | |
 | 3 Journey | | |
 | 4 Roadmap | | |
