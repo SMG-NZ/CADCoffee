@@ -28,6 +28,7 @@ CAD.screens.settings = function (el) {
       field('pack', 'Usual top-up pack (coffees)', d.pack, ' type="number" inputmode="numeric" min="1" max="50"') +
       bankPart +
       '<button class="btn-main" type="button" id="save">Save</button>' +
+      '<p class="note" style="text-align:center">CADCoffee · Learning prototype</p>' +
     '</main>' + CAD.tabbar('settings');
 
   function $(id) { return document.getElementById(id); }

@@ -19,7 +19,7 @@ CAD.screens.home = function (el) {
   var label = owe ? (n === 1 ? 'coffee in arrears' : 'coffees in arrears') : (n === 1 ? 'coffee left' : 'coffees left');
 
   el.innerHTML =
-    '<div class="header"><div><div class="wordmark">CAD<span>Coffee</span></div><div class="sub">Learning prototype</div></div>' +
+    '<div class="header"><div><div class="wordmark">CAD<span>Coffee</span></div></div>' +
       '<button class="iconbtn" type="button" data-go="settings" aria-label="Settings">' + CAD.icon('gear') + '</button></div>' +
     '<main>' +
       '<div class="statuscard ' + state + '">' +
