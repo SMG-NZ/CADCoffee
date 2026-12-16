@@ -11,7 +11,7 @@ The app is **CADCoffee**: a personal tracker for prepaid coffee credits at the w
 - Home: coffees left as a big number; Had a coffee takes off 1; saved on this phone after reloading
 - Status strip: green All good, amber Running low (or "Top up to get started" the first time), red "You owe $6 (2 coffees)"
 - Top up: filled in with the usual pack; a wrong number (0, blank, over 50) is caught; in arrears it explains what's paid off first
-- Undo: puts back the last coffee or top-up
+- Undo: puts back the last coffees or top-ups, up to 10 steps
 - History: last 10, newest first; "No coffees yet" when empty
 - Settings: price and pack size, with errors for silly numbers; iPhone Shortcut name and guide; Android bank list or own link (add `#android` to the link to try it)
 

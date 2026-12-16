@@ -16,7 +16,7 @@ You buy credits for the work coffee machine, forget to top up, lose track, and e
 
 ## How to see it
 
-- **Live link:** https://smg-nz.github.io/cadcoffee/ (updates about a minute after each merge into `main`). On an iPhone, open it in Safari and choose Share → Add to Home Screen.
+- **Live link:** https://smg-nz.github.io/CADCoffee/ (updates about a minute after each merge into `main`). On an iPhone, open it in Safari and choose Share → Add to Home Screen.
 - **Your branch:** not published. Open `index.html` on your laptop to try it.
 - **Android view on a laptop:** add `#android` to the end of the link.
 

@@ -69,9 +69,11 @@ CAD.when = function (ms) {
   return d.toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + time;
 };
 
-// Remember how things were, so Undo can put them back.
+// Remember how things were, so Undo can put them back. Keeps the last 10 changes.
+CAD.UNDO_LIMIT = 10;
 CAD.remember = function () {
-  CAD.data.undo = { credits: CAD.data.credits, log: CAD.data.log.slice() };
+  CAD.data.undos.push({ credits: CAD.data.credits, log: CAD.data.log.slice() });
+  CAD.data.undos = CAD.data.undos.slice(-CAD.UNDO_LIMIT);
 };
 CAD.addToLog = function (type, n) {
   CAD.data.log.unshift({ type: type, n: n, at: Date.now() });
