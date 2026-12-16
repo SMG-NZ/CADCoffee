@@ -28,8 +28,8 @@ CAD.screens.home = function (el) {
         '<div><b>' + label + '</b><div class="small">Last coffee: ' + (lastCoffee ? CAD.when(lastCoffee.at) : 'none yet') + '</div></div></div>' +
       '</div>' +
       '<div class="tiles">' +
-        '<button class="tile espresso" type="button" id="had">' + CAD.icon('cup') + '<b>Had a coffee</b><span class="badge">−1 credit</span></button>' +
-        '<button class="tile caramel" type="button" data-go="topup">' + CAD.icon('plus') + '<b>Top up</b><span class="badge">Pack of ' + d.pack + '</span></button>' +
+        '<button class="tile espresso" type="button" id="had">' + CAD.icon('cup') + '<b>Had a coffee</b></button>' +
+        '<button class="tile caramel" type="button" data-go="topup">' + CAD.icon('plus') + '<b>Top up</b></button>' +
         '<button class="tile latte" type="button" data-go="history">' + CAD.icon('list') + '<b>History</b></button>' +
         '<button class="tile ' + (owe ? 'owe' : 'latte') + '" type="button" id="pay">' + CAD.icon('bank') + '<b>Top up now</b></button>' +
       '</div>' +
