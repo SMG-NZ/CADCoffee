@@ -28,6 +28,7 @@ CAD.screens.settings = function (el) {
       field('pack', 'Usual top-up pack (coffees)', d.pack, ' type="number" inputmode="numeric" min="1" max="50"') +
       bankPart +
       '<button class="btn-main" type="button" id="save">Save</button>' +
+      '<button class="btn-reset" type="button" id="reset">Reset coffees and history</button>' +
     '</main>' + CAD.tabbar('settings');
 
   function $(id) { return document.getElementById(id); }
@@ -41,6 +42,16 @@ CAD.screens.settings = function (el) {
   if (CAD.isAndroid) {
     $('bank').onchange = function () { $('other-wrap').hidden = this.value !== 'other'; };
   }
+
+  // Reset: back to 0 coffees with no history. Price, pack and bank settings are kept.
+  $('reset').onclick = function () {
+    if (!confirm('Reset to 0 coffees and clear your history? This can\'t be undone.')) return;
+    d.credits = 0;
+    d.log = [];
+    d.undos = [];
+    CAD.save();
+    CAD.go('home');
+  };
 
   $('save').onclick = function () {
     el.querySelectorAll('.field').forEach(function (f) { f.classList.remove('error'); f.querySelector('.error-text') && (f.querySelector('.error-text').hidden = true); });
