@@ -1,28 +1,24 @@
-# [App name]
+# CADCoffee
 
-> One sentence: what does this app do, and for whom?
-
-## Start here
-
-Open this repo in Claude Code and type `/app-and-web-kickstart`. Claude walks your team through five steps on one shared Whiteboard: Brief, Style, Journey, Roadmap, Build.
+> A personal tracker for your prepaid coffee credits at the work machine: tap once per coffee, see what's left, and see what you owe. Learning prototype.
 
 ## The problem
 
-_What problem are we solving? Who has it, and how often?_
+You buy credits for the work coffee machine, forget to top up, lose track, and end up owing.
 
 ## What it does
 
-- Feature 1
-- Feature 2
-- Feature 3
+- One big number: coffees left (or in arrears, shown in dollars)
+- Had a coffee takes off 1; Top up adds your usual pack; Undo puts back the last one
+- In arrears, Top up now opens your bank (iPhone Shortcut, or a bank website on Android)
+- History of the last 10, and Settings for price, pack size and bank
+- Everything is saved on your phone only. No logins, no payments, no bank details
 
 ## How to see it
 
-- **Live link:** https://ORGANISATION.github.io/REPO-NAME/ (updates about a minute after each merge into `main`).
+- **Live link:** https://smg-nz.github.io/cadcoffee/ (updates about a minute after each merge into `main`). On an iPhone, open it in Safari and choose Share → Add to Home Screen.
 - **Your branch:** not published. Open `index.html` on your laptop to try it.
-- **On your laptop:** open `index.html` in your browser.
-
-_Replace ORGANISATION and REPO-NAME with this repo's owner and name in lower case, e.g. `smg-nz` and `team-1`._
+- **Android view on a laptop:** add `#android` to the end of the link.
 
 **First time only:** in this repo go to Settings → Pages, and set Source to "GitHub Actions". On a free GitHub plan the repo must be public for the link to work.
 
@@ -30,10 +26,7 @@ _Replace ORGANISATION and REPO-NAME with this repo's owner and name in lower cas
 
 | Name | Role | Branch |
 |------|------|--------|
-|      | Merge lead |    |
-|      |      |        |
-|      |      |        |
-|      |      |        |
+| Sam | Builder and merge lead | `claude/project-thread-j6cupj` |
 
 ## Key files
 
