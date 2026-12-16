@@ -77,3 +77,4 @@ button:focus-visible{outline:3px solid var(--caramel);outline-offset:2px}
 .header{padding-top:max(64px, calc(env(safe-area-inset-top) + 20px));padding-bottom:14px}
 .tabbar{padding-top:10px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .subhead{padding-top:max(64px, calc(env(safe-area-inset-top) + 20px))}
+.btn-reset{min-height:48px;margin-top:8px;border:2px solid var(--owe);border-radius:16px;background:none;color:var(--owe);font:700 16px var(--font);cursor:pointer}
