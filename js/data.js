@@ -12,7 +12,7 @@ CAD.defaults = function () {
     shortcut: 'Open bank',// iPhone Shortcut that opens the bank app
     bank: '',             // Android: bank website link
     log: [],              // newest first: { type: 'coffee' | 'topup', n: -1 | +10, at: time in ms }
-    undo: null            // what credits and log were before the last change
+    undos: []             // up to 10 earlier states (credits and log), newest last, for Undo
   };
 };
 
@@ -20,6 +20,9 @@ CAD.load = function () {
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem(CAD.KEY)); } catch (e) { saved = null; }
   CAD.data = Object.assign(CAD.defaults(), saved || {});
+  // Older saves kept one undo; now there's a list.
+  if (!Array.isArray(CAD.data.undos)) CAD.data.undos = CAD.data.undo ? [CAD.data.undo] : [];
+  delete CAD.data.undo;
 };
 
 CAD.save = function () {

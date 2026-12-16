@@ -33,7 +33,7 @@ CAD.screens.home = function (el) {
         '<button class="tile latte" type="button" data-go="history">' + CAD.icon('list') + '<b>History</b><span class="badge">Last 10</span></button>' +
         '<button class="tile owe" type="button" id="pay"' + (owe ? '' : ' disabled') + '>' + CAD.icon('bank') + '<b>Top up now</b></button>' +
       '</div>' +
-      '<div class="pills"><button class="pill" type="button" id="undo"' + (d.undo ? '' : ' disabled') + '>' + CAD.icon('undo') + 'Undo</button></div>' +
+      '<div class="pills"><button class="pill" type="button" id="undo"' + (d.undos.length ? '' : ' disabled') + '>' + CAD.icon('undo') + 'Undo' + (d.undos.length > 1 ? ' (' + d.undos.length + ')' : '') + '</button></div>' +
     '</main>' + CAD.tabbar('home');
 
   // T1: Had a coffee takes off 1, and it's saved on this phone.
@@ -45,12 +45,12 @@ CAD.screens.home = function (el) {
     CAD.go('home');
   };
 
-  // T5: Undo puts back the last coffee or top-up.
+  // T5: Undo puts back the last coffee or top-up, up to 10 steps back.
   document.getElementById('undo').onclick = function () {
-    if (!d.undo) return;
-    d.credits = d.undo.credits;
-    d.log = d.undo.log;
-    d.undo = null;
+    var before = d.undos.pop();
+    if (!before) return;
+    d.credits = before.credits;
+    d.log = before.log;
     CAD.save();
     CAD.go('home');
   };

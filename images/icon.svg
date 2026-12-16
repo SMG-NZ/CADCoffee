@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#3B2416"/>
+  <text x="34" y="452" font-family="'Liberation Serif','Times New Roman',Georgia,serif" font-size="500" fill="#D4A373">C</text>
+  <g fill="none" stroke="#FAF6F0" stroke-width="13" stroke-linecap="round">
+    <path d="M262 226c-12-16 12-26 0-44s10-26 0-40"/>
+    <path d="M306 226c-12-16 12-26 0-44s10-26 0-40"/>
+    <path d="M350 226c-12-16 12-26 0-44s10-26 0-40"/>
+  </g>
+  <path d="M228 248h160v56c0 44-36 78-80 78s-80-34-80-78z" fill="#FAF6F0"/>
+  <path d="M386 268h12a31 31 0 0 1 0 62h-20" fill="none" stroke="#FAF6F0" stroke-width="16" stroke-linecap="round"/>
+  <rect x="204" y="390" width="210" height="16" rx="8" fill="#FAF6F0"/>
+</svg>
